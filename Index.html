@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTRA MEDIA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080e1c;color:#edf3ff;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:760px;margin:auto}
+header{
+ padding:24px 0;border-bottom:1px solid #263653;
+}
+h1{color:#65aaff;margin:0;font-size:28px}
+.subtitle{color:#91a5c4}
+.panel{
+ background:#111d32;border:1px solid #293d5d;
+ border-radius:16px;padding:20px;margin-top:20px;
+}
+label{display:block;margin:15px 0 7px;color:#b9cce8}
+input,select,textarea{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #354b6b;background:#091426;
+ color:white;font-size:16px;
+}
+button{
+ width:100%;padding:14px;border:0;border-radius:9px;
+ background:#2879ed;color:white;font-weight:bold;
+ font-size:16px;margin-top:15px;
+}
+button.secondary{background:#263b59}
+#output{
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ line-height:1.6;color:#d6e4ff;
+}
+.small{font-size:12px;color:#91a5c4}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <h1>✦ ASTRA MEDIA AI</h1>
+ <p class="subtitle">AI-powered YouTube Content Studio</p>
+ <p class="small">VERSION 1.0 | SCRIPT STUDIO</p>
+</header>
+
+<div class="panel">
+<h2>🎬 Create your video script</h2>
+
+<label>Video Topic</label>
+<input id="topic" placeholder="Example: How does AI work?">
+
+<label>Content Category</label>
+<select id="category">
+<option>AI & Technology</option>
+<option>Science & Education</option>
+<option>Documentary</option>
+<option>Interesting Facts</option>
+</select>
+
+<label>Video Format</label>
+<select id="format">
+<option>Explainer video</option>
+<option>Faceless video</option>
+<option>Animated documentary</option>
+<option>Short video</option>
+<option>Mixed format</option>
+</select>
+
+<label>Language</label>
+<select id="language">
+<option>Hinglish</option>
+<option>English</option>
+<option>Hindi</option>
+</select>
+
+<label>Video Duration</label>
+<select id="duration">
+<option>60 seconds</option>
+<option>3 minutes</option>
+<option>5 minutes</option>
+<option>8 minutes</option>
+<option>10 minutes</option>
+</select>
+
+<button onclick="generate()">GENERATE SCRIPT PROMPT</button>
+</div>
+
+<div class="panel">
+<h2>📄 Generated AI Prompt</h2>
+<p class="small">Your prompt will appear here.</p>
+<div id="output">Your generated prompt will appear here...</div>
+<button class="secondary" onclick="copyPrompt()">
+COPY PROMPT
+</button>
+<button class="secondary" onclick="openChatGPT()">
+OPEN CHATGPT
+</button>
+</div>
+
+<div class="panel">
+<h3>Production pipeline</h3>
+<p>01 — Topic research</p>
+<p>02 — Script writing</p>
+<p>03 — Voice and visuals</p>
+<p>04 — Video editing</p>
+<p>05 — YouTube publishing</p>
+</div>
+
+<p class="small" style="text-align:center;margin:25px">
+ASTRA MEDIA AI © 2026 | Built for creators
+</p>
+</div>
+
+<script>
+let currentPrompt = "";
+
+function generate(){
+ const topic=document.getElementById("topic").value.trim();
+ const category=document.getElementById("category").value;
+ const format=document.getElementById("format").value;
+ const language=document.getElementById("language").value;
+ const duration=document.getElementById("duration").value;
+
+ if(!topic){
+  alert("Please enter a video topic.");
+  return;
+ }
+
+ currentPrompt = `
+You are the content writer for ASTRA MEDIA AI.
+
+Create an original YouTube video script.
+
+TOPIC: ${topic}
+CATEGORY: ${category}
+FORMAT: ${format}
+LANGUAGE: ${language}
+DURATION: ${duration}
+
+REQUIREMENTS:
+
+1. Start with a powerful but truthful hook.
+2. Explain the topic in simple language.
+3. Keep the narration engaging.
+4. Divide the video into scenes.
+5. Give visual suggestions for every scene.
+6. Include narration for each scene.
+7. Explain technical terms clearly.
+8. Identify facts that need verification.
+9. Never invent statistics or sources.
+10. Use original wording.
+11. Avoid copyrighted scripts and footage.
+12. End with a natural call to action.
+
+OUTPUT FORMAT:
+
+A. Video title ideas
+B. Video introduction
+C. Complete scene-by-scene script
+D. Visual and animation suggestions
+E. Fact-checking checklist
+F. Video description
+G. Thumbnail concept
+H. Suggested hashtags
+
+Make the final result ready for video production.
+ `;
+
+ document.getElementById("output").textContent=currentPrompt;
+}
+
+async function copyPrompt(){
+ if(!currentPrompt){
+  alert("Generate a prompt first.");
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(currentPrompt);
+  alert("Prompt copied successfully!");
+ }catch(e){
+  alert("Select and copy the generated prompt manually.");
+ }
+}
+
+function openChatGPT(){
+ if(!currentPrompt){
+  alert("Generate a prompt first.");
+  return;
+ }
+ window.open("https://chatgpt.com/","_blank");
+}
+</script>
+</body>
+</html>
